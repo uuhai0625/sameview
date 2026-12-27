@@ -27,173 +27,306 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Same View, Every Era">
 <meta property="og:title" content="Visit the places | Same View, Every Era">
-<meta property="og:description" content="The real places behind the Same View, Every Era videos, with the videos and official sites.">
+<meta property="og:description" content="The real places behind the AI-generated Same View, Every Era videos, with the videos and official sites.">
 <meta property="og:url" content="https://uuhai0625.github.io/sameview/">
+<meta property="og:image" content="https://uuhai0625.github.io/sameview/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Matsumoto Castle imagined in 1594, 2026 and 3000 (AI-generated)">
 <meta property="og:locale" content="en_US">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebPage","name":"Visit the places | Same View, Every Era","url":"https://uuhai0625.github.io/sameview/","inLanguage":"en","dateModified":"2026-12-27","publisher":{"@type":"Person","name":"uuhai","url":"https://uuhai0625.github.io/en/"}}
 </script>
 <style>
-  :root { --bg:#f6f3ec; --fg:#1d1a15; --muted:#5c564b; --line:#d8d0bf; --accent:#8a3b12; --card:#fffdf8; }
+  /* light = the overcast sky of the early eras, dark = the 2200 night, accent = torii red */
+  :root { --bg:#e2e8e2; --fg:#1c2923; --muted:#4b5b53; --line:#b9c5bc; --accent:#a62a12; --on-accent:#fff; }
   @media (prefers-color-scheme: dark) {
-    :root { --bg:#1d1a15; --fg:#f1ece1; --muted:#b9b0a0; --line:#3d372d; --accent:#f0a273; --card:#26221b; }
+    :root { --bg:#1d1938; --fg:#ebe8f7; --muted:#b3aed0; --line:#443d6e; --accent:#ff9a78; --on-accent:#1d1938; }
   }
   * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  main { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
-  h1 { font-size: 1.7rem; line-height: 1.25; margin: 8px 0 12px; }
-  h2 { font-size: 1.2rem; margin: 36px 0 8px; }
-  p { margin: 0 0 12px; }
-  .note { color: var(--muted); font-size: .92rem; }
-  .places { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); }
-  .places li { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
-  .places h3 { margin: 0; font-size: 1.05rem; }
-  .ja { color: var(--muted); font-size: .9rem; }
-  .where { color: var(--muted); font-size: .9rem; margin: 2px 0 10px; }
-  .links { display: flex; flex-wrap: wrap; gap: 8px; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1080px; margin: 0 auto; padding: 16px 16px 48px; }
+  p { margin: 0 0 12px; max-width: 65ch; }
   a { color: var(--accent); }
-  .links a, button { display: inline-block; padding: 10px 12px; border: 1px solid var(--accent); border-radius: 6px; text-decoration: none; color: var(--accent); background: transparent; font: inherit; cursor: pointer; }
-  @media (hover: hover) { .links a:hover, button:hover { background: var(--accent); color: var(--bg); } }
+  h1 { font-size: 1.75rem; line-height: 1.15; letter-spacing: -.02em; margin: 0 0 8px; text-wrap: balance; }
+  h2 { font-size: 1.3rem; line-height: 1.25; margin: 40px 0 8px; }
+  header p:first-child { margin-bottom: 4px; font-weight: 600; }
+  .note, .posted, .where, .ja { color: var(--muted); }
+  .note, .posted { font-size: .9rem; }
+  .ja { font-size: 1rem; font-weight: 400; white-space: nowrap; }
+
+  .place { margin-bottom: 40px; }
+  .js .place { display: none; margin-bottom: 20px; }
+  .js .place.on, .js .places:not(.ready) .place:first-child { display: block; }
+  .js .places:not(.ready) figure { margin-bottom: 53px; } /* room for the year row until the script runs */
+  figure { position: relative; margin: 8px -16px 0; height: 125vw; max-height: 70vh; overflow: hidden; background: #14122a; }
+  @supports (aspect-ratio: 1) { figure { height: auto; aspect-ratio: 4 / 5; } }
+  figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .year, figcaption { position: absolute; bottom: 12px; color: #fff; text-shadow: 0 1px 3px rgb(0 0 0 / .8), 0 0 14px rgb(0 0 0 / .6); pointer-events: none; }
+  .year { left: 16px; font-size: 4.5rem; font-weight: 800; line-height: .8; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  figcaption { right: 12px; padding: 5px 7px; border-radius: 3px; background: rgb(0 0 0 / .65); font-size: .85rem; line-height: 1; text-shadow: none; }
+  .jump { display: none; }
+  .js .jump { display: block; }
+  .eras { display: flex; border: 0; margin: 0 -16px; padding: 0 8px; border-bottom: 1px solid var(--line); }
+  .eras label { position: relative; flex: 1; min-height: 52px; display: grid; place-items: center; cursor: pointer; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--muted); border-bottom: 4px solid transparent; }
+  .eras input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .eras label:has(:checked) { color: var(--fg); border-color: var(--accent); }
+  .eras label:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .place h2 { margin-top: 18px; margin-bottom: 2px; outline: 0; }
+  .heads-up { border-left: 4px solid var(--accent); padding-left: 12px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .links a, button { display: inline-block; padding: 11px 16px; border: 1px solid var(--accent); border-radius: 4px; text-decoration: none; font: inherit; font-weight: 600; color: var(--accent); background: transparent; cursor: pointer; }
+  .links .main { background: var(--accent); color: var(--on-accent); }
+  @media (hover: hover) { .links a:hover, button:hover { text-decoration: underline; } }
+  button[aria-disabled=true] { opacity: .6; cursor: default; }
   a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  nav ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 6px; }
+  nav a { display: block; color: var(--fg); font-size: .88rem; line-height: 1.25; text-decoration: none; }
+  nav img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: 5px; }
+  nav a[aria-current] { font-weight: 700; }
+  nav a[aria-current] img { outline: 4px solid var(--accent); outline-offset: -4px; }
   footer { border-top: 1px solid var(--line); margin-top: 40px; padding-top: 16px; font-size: .9rem; color: var(--muted); }
+
+  @media (min-width: 860px) {
+    .js main { display: grid; grid-template-columns: 400px 1fr; grid-template-rows: auto 1fr; column-gap: 56px; padding-top: 32px; }
+    .js .places { grid-row: 1 / 3; align-self: start; }
+    .js .jump { display: none; }
+    .js header, .js .rest { grid-column: 2; }
+    figure, .eras { margin-left: 0; margin-right: 0; max-width: 400px; }
+    figure { margin-top: 0; }
+    .js figure { max-height: max(380px, 100vh - 400px); width: 100%; }
+    h1 { font-size: 2.5rem; }
+    nav h2 { margin-top: 20px; }
+    nav ul { grid-template-columns: repeat(5, 1fr); gap: 16px 8px; }
+  }
+  @media (min-width: 860px) and (min-height: 840px) { .js .places { position: sticky; top: 24px; } }
 </style>
+<script>document.documentElement.className = 'js';</script>
 </head>
 <body>
 <main>
-  <p class="note"><a href="https://www.instagram.com/sameview.everyera/">Same View, Every Era</a></p>
-  <h1>Visit the places from the videos</h1>
-  <p>Each video keeps one real place in the same spot while the eras change around it. Here is where those places are, so you can see them today.</p>
-  <p class="note">The videos are AI-generated imaginings, not historically accurate and not real footage. The places themselves are real.</p>
+  <header>
+    <p><a href="https://www.instagram.com/sameview.everyera/">Same View, Every Era</a></p>
+    <h1>Visit the places from the videos</h1>
+    <p>AI-imagined views of real places, not historical records. Pick a year to change the view, then find the official site to plan a visit.</p>
+    <p class="jump"><a href="#all">Choose another place</a></p>
+  </header>
 
-  <h2 id="places">Places</h2>
-  <ul class="places">
-    <li>
-      <h3>Zojo-ji Temple, Sangedatsumon Gate <span class="ja" lang="ja">増上寺 三解脱門</span></h3>
-      <p class="where">Minato, Tokyo · video posted <time datetime="2026-12-27">Dec 27, 2026</time>. The gate is under long-term restoration, planned to finish in 2032, so it may be covered when you visit.</p>
+  <!-- New place: run visit_frames.py, then add one section at the top. id = file name, data-eras = the years it printed,
+       img src and alt end with the last year. Move fetchpriority="high" to the new first image (the others are loading="lazy").
+       Update both dates (JSON-LD and footer). The list of places is built from these sections. -->
+  <div class="places">
+    <section class="place" id="zojoji" data-name="Zojo-ji Gate" data-eras="1622 1957 1958 2000 3000">
+      <figure>
+        <img src="img/zojoji-3000.webp" width="720" height="1280" fetchpriority="high" alt="Zojo-ji Temple, Sangedatsumon Gate imagined in the year 3000">
+        <figcaption>AI-generated</figcaption>
+      </figure>
+      <h2 tabindex="-1">Zojo-ji Temple, Sangedatsumon Gate <span class="ja" lang="ja">増上寺 三解脱門</span></h2>
+      <p class="where">Minato, Tokyo</p>
+      <p class="heads-up">The gate is under long-term restoration, planned to finish in 2032, so it may be covered when you visit.</p>
       <div class="links">
+        <a class="main" href="https://www.zojoji.or.jp/en/" data-place="zojoji" data-kind="official" aria-label="Official site: Zojo-ji Temple">Official site</a>
         <a href="https://www.instagram.com/reel/Dha4xEGhNYH/" data-place="zojoji" data-kind="video" aria-label="Watch the video: Zojo-ji Temple, Sangedatsumon Gate (Instagram)">Watch the video</a>
-        <a href="https://www.zojoji.or.jp/en/" data-place="zojoji" data-kind="official" aria-label="Official site: Zojo-ji Temple">Official site</a>
       </div>
-    </li>
-    <li>
-      <h3>Yomeimon Gate, Nikko Toshogu <span class="ja" lang="ja">日光東照宮 陽明門</span></h3>
-      <p class="where">Nikko, Tochigi · video posted <time datetime="2026-12-23">Dec 23, 2026</time></p>
+      <p class="posted">Video posted <time datetime="2026-12-27">Dec 27, 2026</time></p>
+    </section>
+    <section class="place" id="yomeimon" data-name="Yomeimon Gate" data-eras="1636 1800 1900 2026 2200 3000">
+      <figure>
+        <img src="img/yomeimon-3000.webp" width="720" height="1280" loading="lazy" alt="Yomeimon Gate, Nikko Toshogu imagined in the year 3000">
+        <figcaption>AI-generated</figcaption>
+      </figure>
+      <h2 tabindex="-1">Yomeimon Gate, Nikko Toshogu <span class="ja" lang="ja">日光東照宮 陽明門</span></h2>
+      <p class="where">Nikko, Tochigi</p>
       <div class="links">
+        <a class="main" href="https://www.visitnikko.jp/en/spots/nikko-toshogu-shrine/" data-place="yomeimon" data-kind="official" aria-label="Nikko official guide: Nikko Toshogu Shrine">Nikko official guide</a>
         <a href="https://www.instagram.com/reel/DhSzqcPBTcQ/" data-place="yomeimon" data-kind="video" aria-label="Watch the video: Yomeimon Gate, Nikko Toshogu (Instagram)">Watch the video</a>
-        <a href="https://www.visitnikko.jp/en/spots/nikko-toshogu-shrine/" data-place="yomeimon" data-kind="official" aria-label="Nikko official guide: Nikko Toshogu Shrine">Nikko official guide</a>
       </div>
-    </li>
-    <li>
-      <h3>Shuri Castle <span class="ja" lang="ja">首里城</span></h3>
-      <p class="where">Naha, Okinawa · video posted <time datetime="2026-12-20">Dec 20, 2026</time></p>
+      <p class="posted">Video posted <time datetime="2026-12-23">Dec 23, 2026</time></p>
+    </section>
+    <section class="place" id="shuri" data-name="Shuri Castle" data-eras="1715 1945 1992 2026 2200 3000">
+      <figure>
+        <img src="img/shuri-3000.webp" width="720" height="1280" loading="lazy" alt="Shuri Castle imagined in the year 3000">
+        <figcaption>AI-generated</figcaption>
+      </figure>
+      <h2 tabindex="-1">Shuri Castle <span class="ja" lang="ja">首里城</span></h2>
+      <p class="where">Naha, Okinawa</p>
       <div class="links">
+        <a class="main" href="https://oki-park.jp/shurijo/en/" data-place="shuri" data-kind="official" aria-label="Official site: Shuri Castle">Official site</a>
         <a href="https://www.instagram.com/reel/DhLHPxvhHVj/" data-place="shuri" data-kind="video" aria-label="Watch the video: Shuri Castle (Instagram)">Watch the video</a>
-        <a href="https://oki-park.jp/shurijo/en/" data-place="shuri" data-kind="official" aria-label="Official site: Shuri Castle">Official site</a>
       </div>
-    </li>
-    <li>
-      <h3>Byodoin Phoenix Hall <span class="ja" lang="ja">平等院鳳凰堂</span></h3>
-      <p class="where">Uji, Kyoto · video posted <time datetime="2026-12-16">Dec 16, 2026</time></p>
+      <p class="posted">Video posted <time datetime="2026-12-20">Dec 20, 2026</time></p>
+    </section>
+    <section class="place" id="byodoin" data-name="Byodoin" data-eras="1053 1600 1900 2026 2200 3000">
+      <figure>
+        <img src="img/byodoin-3000.webp" width="720" height="1280" loading="lazy" alt="Byodoin Phoenix Hall imagined in the year 3000">
+        <figcaption>AI-generated</figcaption>
+      </figure>
+      <h2 tabindex="-1">Byodoin Phoenix Hall <span class="ja" lang="ja">平等院鳳凰堂</span></h2>
+      <p class="where">Uji, Kyoto</p>
       <div class="links">
+        <a class="main" href="https://www.byodoin.or.jp/en/" data-place="byodoin" data-kind="official" aria-label="Official site: Byodoin Phoenix Hall">Official site</a>
         <a href="https://www.instagram.com/reel/Dg-i9S7BH1B/" data-place="byodoin" data-kind="video" aria-label="Watch the video: Byodoin Phoenix Hall (Instagram)">Watch the video</a>
-        <a href="https://www.byodoin.or.jp/en/" data-place="byodoin" data-kind="official" aria-label="Official site: Byodoin Phoenix Hall">Official site</a>
       </div>
-    </li>
-    <li>
-      <h3>Matsumoto Castle <span class="ja" lang="ja">松本城</span></h3>
-      <p class="where">Matsumoto, Nagano · video posted <time datetime="2026-12-13">Dec 13, 2026</time></p>
+      <p class="posted">Video posted <time datetime="2026-12-16">Dec 16, 2026</time></p>
+    </section>
+    <section class="place" id="matsumoto" data-name="Matsumoto Castle" data-eras="1594 1700 1880 2026 2200 3000">
+      <figure>
+        <img src="img/matsumoto-3000.webp" width="720" height="1280" loading="lazy" alt="Matsumoto Castle imagined in the year 3000">
+        <figcaption>AI-generated</figcaption>
+      </figure>
+      <h2 tabindex="-1">Matsumoto Castle <span class="ja" lang="ja">松本城</span></h2>
+      <p class="where">Matsumoto, Nagano</p>
       <div class="links">
+        <a class="main" href="https://www.matsumoto-castle.jp/lang/en/" data-place="matsumoto" data-kind="official" aria-label="Official site: Matsumoto Castle">Official site</a>
         <a href="https://www.instagram.com/reel/Dg5DFuBBAkx/" data-place="matsumoto" data-kind="video" aria-label="Watch the video: Matsumoto Castle (Instagram)">Watch the video</a>
-        <a href="https://www.matsumoto-castle.jp/lang/en/" data-place="matsumoto" data-kind="official" aria-label="Official site: Matsumoto Castle">Official site</a>
       </div>
-    </li>
-    <li>
-      <h3>Izumo Taisha <span class="ja" lang="ja">出雲大社</span></h3>
-      <p class="where">Izumo, Shimane · video posted <time datetime="2026-12-12">Dec 12, 2026</time></p>
+      <p class="posted">Video posted <time datetime="2026-12-13">Dec 13, 2026</time></p>
+    </section>
+    <section class="place" id="izumo" data-name="Izumo Taisha" data-eras="1248 1744 1900 2026 2200 3000">
+      <figure>
+        <img src="img/izumo-3000.webp" width="720" height="1280" loading="lazy" alt="Izumo Taisha imagined in the year 3000">
+        <figcaption>AI-generated</figcaption>
+      </figure>
+      <h2 tabindex="-1">Izumo Taisha <span class="ja" lang="ja">出雲大社</span></h2>
+      <p class="where">Izumo, Shimane</p>
       <div class="links">
+        <a class="main" href="https://izumooyashiro.or.jp/" hreflang="ja" data-place="izumo" data-kind="official" aria-label="Official site (Japanese): Izumo Taisha">Official site (Japanese)</a>
         <a href="https://www.instagram.com/reel/Dgz_yvWhh0O/" data-place="izumo" data-kind="video" aria-label="Watch the video: Izumo Taisha (Instagram)">Watch the video</a>
-        <a href="https://izumooyashiro.or.jp/" hreflang="ja" data-place="izumo" data-kind="official" aria-label="Official site (Japanese): Izumo Taisha">Official site (Japanese)</a>
       </div>
-    </li>
-    <li>
-      <h3>Kaminarimon, Senso-ji <span class="ja" lang="ja">浅草寺 雷門</span></h3>
-      <p class="where">Asakusa, Tokyo · video posted <time datetime="2026-12-09">Dec 9, 2026</time></p>
+      <p class="posted">Video posted <time datetime="2026-12-12">Dec 12, 2026</time></p>
+    </section>
+    <section class="place" id="sensoji" data-name="Kaminarimon" data-eras="942 1700 1866 1960 2026 3000">
+      <figure>
+        <img src="img/sensoji-3000.webp" width="720" height="1280" loading="lazy" alt="Kaminarimon, Senso-ji imagined in the year 3000">
+        <figcaption>AI-generated</figcaption>
+      </figure>
+      <h2 tabindex="-1">Kaminarimon, Senso-ji <span class="ja" lang="ja">浅草寺 雷門</span></h2>
+      <p class="where">Asakusa, Tokyo</p>
       <div class="links">
+        <a class="main" href="https://www.senso-ji.jp/english/" data-place="sensoji" data-kind="official" aria-label="Official site: Kaminarimon, Senso-ji">Official site</a>
         <a href="https://www.instagram.com/reel/DguyEXAhaQo/" data-place="sensoji" data-kind="video" aria-label="Watch the video: Kaminarimon, Senso-ji (Instagram)">Watch the video</a>
-        <a href="https://www.senso-ji.jp/english/" data-place="sensoji" data-kind="official" aria-label="Official site: Kaminarimon, Senso-ji">Official site</a>
       </div>
-    </li>
-    <li>
-      <h3>Fushimi Inari Taisha <span class="ja" lang="ja">伏見稲荷大社</span></h3>
-      <p class="where">Kyoto · video posted <time datetime="2026-12-07">Dec 7, 2026</time></p>
+      <p class="posted">Video posted <time datetime="2026-12-09">Dec 9, 2026</time></p>
+    </section>
+    <section class="place" id="fushimi-inari" data-name="Fushimi Inari" data-eras="711 1499 1800 2026 2200 3000">
+      <figure>
+        <img src="img/fushimi-inari-3000.webp" width="720" height="1280" loading="lazy" alt="Fushimi Inari Taisha imagined in the year 3000">
+        <figcaption>AI-generated</figcaption>
+      </figure>
+      <h2 tabindex="-1">Fushimi Inari Taisha <span class="ja" lang="ja">伏見稲荷大社</span></h2>
+      <p class="where">Kyoto</p>
       <div class="links">
+        <a class="main" href="https://inari.jp/en/" data-place="fushimi-inari" data-kind="official" aria-label="Official site: Fushimi Inari Taisha">Official site</a>
         <a href="https://www.instagram.com/reel/DgnRPhZBA1L/" data-place="fushimi-inari" data-kind="video" aria-label="Watch the video: Fushimi Inari Taisha (Instagram)">Watch the video</a>
-        <a href="https://inari.jp/en/" data-place="fushimi-inari" data-kind="official" aria-label="Official site: Fushimi Inari Taisha">Official site</a>
       </div>
-    </li>
-    <li>
-      <h3>Kinkaku-ji <span class="ja" lang="ja">金閣寺</span></h3>
-      <p class="where">Kyoto · video posted <time datetime="2026-12-06">Dec 6, 2026</time></p>
+      <p class="posted">Video posted <time datetime="2026-12-07">Dec 7, 2026</time></p>
+    </section>
+    <section class="place" id="kinkakuji" data-name="Kinkaku-ji" data-eras="1397 1600 1955 2026 2200 3000">
+      <figure>
+        <img src="img/kinkakuji-3000.webp" width="720" height="1280" loading="lazy" alt="Kinkaku-ji imagined in the year 3000">
+        <figcaption>AI-generated</figcaption>
+      </figure>
+      <h2 tabindex="-1">Kinkaku-ji <span class="ja" lang="ja">金閣寺</span></h2>
+      <p class="where">Kyoto</p>
       <div class="links">
+        <a class="main" href="https://www.shokoku-ji.jp/en/kinkakuji/" data-place="kinkakuji" data-kind="official" aria-label="Official site: Kinkaku-ji">Official site</a>
         <a href="https://www.instagram.com/reel/DgkxFjNBO6w/" data-place="kinkakuji" data-kind="video" aria-label="Watch the video: Kinkaku-ji (Instagram)">Watch the video</a>
-        <a href="https://www.shokoku-ji.jp/en/kinkakuji/" data-place="kinkakuji" data-kind="official" aria-label="Official site: Kinkaku-ji">Official site</a>
       </div>
-    </li>
-    <li>
-      <h3>Osaka Castle <span class="ja" lang="ja">大阪城</span></h3>
-      <p class="where">Osaka · video posted <time datetime="2026-12-04">Dec 4, 2026</time></p>
+      <p class="posted">Video posted <time datetime="2026-12-06">Dec 6, 2026</time></p>
+    </section>
+    <section class="place" id="osaka-castle" data-name="Osaka Castle" data-eras="1585 1700 1931 2026 2200 3000">
+      <figure>
+        <img src="img/osaka-castle-3000.webp" width="720" height="1280" loading="lazy" alt="Osaka Castle imagined in the year 3000">
+        <figcaption>AI-generated</figcaption>
+      </figure>
+      <h2 tabindex="-1">Osaka Castle <span class="ja" lang="ja">大阪城</span></h2>
+      <p class="where">Osaka</p>
       <div class="links">
+        <a class="main" href="https://www.osakacastle.net/" data-place="osaka-castle" data-kind="official" aria-label="Official site: Osaka Castle">Official site</a>
         <a href="https://www.instagram.com/reel/DgffT_ZhWgN/" data-place="osaka-castle" data-kind="video" aria-label="Watch the video: Osaka Castle (Instagram)">Watch the video</a>
-        <a href="https://www.osakacastle.net/" data-place="osaka-castle" data-kind="official" aria-label="Official site: Osaka Castle">Official site</a>
       </div>
-    </li>
-    <li>
-      <h3>Kiyomizu-dera <span class="ja" lang="ja">清水寺</span></h3>
-      <p class="where">Kyoto · video posted <time datetime="2026-12-02">Dec 2, 2026</time></p>
+      <p class="posted">Video posted <time datetime="2026-12-04">Dec 4, 2026</time></p>
+    </section>
+    <section class="place" id="kiyomizudera" data-name="Kiyomizu-dera" data-eras="798 1633 1895 2026 2200 3000">
+      <figure>
+        <img src="img/kiyomizudera-3000.webp" width="720" height="1280" loading="lazy" alt="Kiyomizu-dera imagined in the year 3000">
+        <figcaption>AI-generated</figcaption>
+      </figure>
+      <h2 tabindex="-1">Kiyomizu-dera <span class="ja" lang="ja">清水寺</span></h2>
+      <p class="where">Kyoto</p>
       <div class="links">
+        <a class="main" href="https://www.kiyomizudera.or.jp/en/" data-place="kiyomizudera" data-kind="official" aria-label="Official site: Kiyomizu-dera">Official site</a>
         <a href="https://www.instagram.com/reel/DgaUfHxBBNV/" data-place="kiyomizudera" data-kind="video" aria-label="Watch the video: Kiyomizu-dera (Instagram)">Watch the video</a>
-        <a href="https://www.kiyomizudera.or.jp/en/" data-place="kiyomizudera" data-kind="official" aria-label="Official site: Kiyomizu-dera">Official site</a>
       </div>
-    </li>
-    <li>
-      <h3>Itsukushima Shrine <span class="ja" lang="ja">厳島神社</span></h3>
-      <p class="where">Miyajima, Hiroshima · video posted <time datetime="2026-11-29">Nov 29, 2026</time></p>
+      <p class="posted">Video posted <time datetime="2026-12-02">Dec 2, 2026</time></p>
+    </section>
+    <section class="place" id="itsukushima" data-name="Itsukushima" data-eras="1168 1555 1875 2026 2200 3000">
+      <figure>
+        <img src="img/itsukushima-3000.webp" width="720" height="1280" loading="lazy" alt="Itsukushima Shrine imagined in the year 3000">
+        <figcaption>AI-generated</figcaption>
+      </figure>
+      <h2 tabindex="-1">Itsukushima Shrine <span class="ja" lang="ja">厳島神社</span></h2>
+      <p class="where">Miyajima, Hiroshima</p>
       <div class="links">
+        <a class="main" href="https://www.itsukushimajinja.jp/en/" data-place="itsukushima" data-kind="official" aria-label="Official site: Itsukushima Shrine">Official site</a>
         <a href="https://www.instagram.com/reel/DgSsRNkhl_6/" data-place="itsukushima" data-kind="video" aria-label="Watch the video: Itsukushima Shrine (Instagram)">Watch the video</a>
-        <a href="https://www.itsukushimajinja.jp/en/" data-place="itsukushima" data-kind="official" aria-label="Official site: Itsukushima Shrine">Official site</a>
       </div>
-    </li>
-    <li>
-      <h3>Great Buddha of Kamakura <span class="ja" lang="ja">鎌倉大仏(高徳院)</span></h3>
-      <p class="where">Kamakura, Kanagawa · video posted <time datetime="2026-11-26">Nov 26, 2026</time></p>
+      <p class="posted">Video posted <time datetime="2026-11-29">Nov 29, 2026</time></p>
+    </section>
+    <section class="place" id="kamakura-daibutsu" data-name="Great Buddha" data-eras="1252 1350 1500 2026 2200 3000">
+      <figure>
+        <img src="img/kamakura-daibutsu-3000.webp" width="720" height="1280" loading="lazy" alt="Great Buddha of Kamakura imagined in the year 3000">
+        <figcaption>AI-generated</figcaption>
+      </figure>
+      <h2 tabindex="-1">Great Buddha of Kamakura <span class="ja" lang="ja">鎌倉大仏(高徳院)</span></h2>
+      <p class="where">Kamakura, Kanagawa</p>
       <div class="links">
+        <a class="main" href="https://www.kotoku-in.jp/en/" data-place="kamakura-daibutsu" data-kind="official" aria-label="Official site: Great Buddha of Kamakura">Official site</a>
         <a href="https://www.instagram.com/p/DgNXPbRh_5S/" data-place="kamakura-daibutsu" data-kind="video" aria-label="Watch the video: Great Buddha of Kamakura (Instagram)">Watch the video</a>
-        <a href="https://www.kotoku-in.jp/en/" data-place="kamakura-daibutsu" data-kind="official" aria-label="Official site: Great Buddha of Kamakura">Official site</a>
       </div>
-    </li>
-    <li>
-      <h3>Mount Fuji <span class="ja" lang="ja">富士山</span></h3>
-      <p class="where">Shizuoka and Yamanashi · video posted <time datetime="2026-11-20">Nov 20, 2026</time></p>
+      <p class="posted">Video posted <time datetime="2026-11-26">Nov 26, 2026</time></p>
+    </section>
+    <section class="place" id="fuji" data-name="Mount Fuji" data-eras="1000 1600 1900 2026 2200 3000">
+      <figure>
+        <img src="img/fuji-3000.webp" width="720" height="1280" loading="lazy" alt="Mount Fuji imagined in the year 3000">
+        <figcaption>AI-generated</figcaption>
+      </figure>
+      <h2 tabindex="-1">Mount Fuji <span class="ja" lang="ja">富士山</span></h2>
+      <p class="where">Shizuoka and Yamanashi</p>
       <div class="links">
+        <a class="main" href="https://www.fujisan-climb.jp/en/" data-place="fuji" data-kind="official" aria-label="Official climbing guide: Mount Fuji">Official climbing guide</a>
         <a href="https://www.instagram.com/reel/Df7ec0zB227/" data-place="fuji" data-kind="video" aria-label="Watch the video: Mount Fuji (Instagram)">Watch the video</a>
-        <a href="https://www.fujisan-climb.jp/en/" data-place="fuji" data-kind="official" aria-label="Official climbing guide: Mount Fuji">Official climbing guide</a>
       </div>
-    </li>
-    <li>
-      <h3>Himeji Castle <span class="ja" lang="ja">姫路城</span></h3>
-      <p class="where">Himeji, Hyogo · video posted <time datetime="2026-11-14">Nov 14, 2026</time></p>
+      <p class="posted">Video posted <time datetime="2026-11-20">Nov 20, 2026</time></p>
+    </section>
+    <section class="place" id="himeji-castle" data-name="Himeji Castle" data-eras="1600 1700 1868 2026 2200 3000">
+      <figure>
+        <img src="img/himeji-castle-3000.webp" width="720" height="1280" loading="lazy" alt="Himeji Castle imagined in the year 3000">
+        <figcaption>AI-generated</figcaption>
+      </figure>
+      <h2 tabindex="-1">Himeji Castle <span class="ja" lang="ja">姫路城</span></h2>
+      <p class="where">Himeji, Hyogo</p>
       <div class="links">
+        <a class="main" href="https://www.city.himeji.lg.jp/castle/" data-place="himeji-castle" data-kind="official" aria-label="Official site: Himeji Castle">Official site</a>
         <a href="https://www.instagram.com/reel/DfrjpD7BHHe/" data-place="himeji-castle" data-kind="video" aria-label="Watch the video: Himeji Castle (Instagram)">Watch the video</a>
-        <a href="https://www.city.himeji.lg.jp/castle/" data-place="himeji-castle" data-kind="official" aria-label="Official site: Himeji Castle">Official site</a>
       </div>
-    </li>
-  </ul>
+      <p class="posted">Video posted <time datetime="2026-11-14">Nov 14, 2026</time></p>
+    </section>
+    <p class="note">The images and videos are AI-generated imaginings, not historically accurate and not real footage. That includes the 2026 views. The places themselves are real.</p>
+  </div>
+
+  <div class="rest">
+  <nav id="all" aria-labelledby="all-h" hidden>
+    <h2 id="all-h">Choose a place</h2>
+    <ul></ul>
+  </nav>
 
   <h2 id="wallpapers">Wallpapers of these scenes?</h2>
   <p>We are thinking about a set of still images from the videos, one for each era, sized for phones and prints. Not available yet.</p>
   <p><button type="button" id="want" data-place="wallpapers" data-kind="product">I'd want this</button></p>
-  <p id="want-thanks" class="note" role="status" hidden>Thanks. If we make it, we will announce it on Instagram. Nothing else is collected.</p>
+  <p id="want-thanks" class="note" role="status"></p>
 
   <h2 id="privacy">Privacy</h2>
   <p>This page is run by uuhai. Questions: send a message to <a href="https://www.instagram.com/sameview.everyera/">@sameview.everyera</a> on Instagram.</p>
@@ -203,11 +336,122 @@
     <p>Same View, Every Era on <a href="https://www.instagram.com/sameview.everyera/">Instagram</a>. Made by <a href="https://uuhai0625.github.io/en/">uuhai</a>.</p>
     <p>Updated <time datetime="2026-12-27">December 27, 2026</time>. Opening hours and prices change; check each official site before you go.</p>
   </footer>
+  </div>
 </main>
 <script>
-  document.getElementById('want').addEventListener('click', function () {
-    document.getElementById('want-thanks').hidden = false;
-    this.disabled = true;
+  try { (function () {
+    var places = [].slice.call(document.querySelectorAll('.place'));
+    var nav = document.getElementById('all');
+    var list = nav.querySelector('ul');
+    var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var loaded = document.readyState === 'complete';
+
+    places.forEach(function (p) {
+      var fig = p.querySelector('figure'), img = fig.querySelector('img');
+      var name = p.dataset.name, years = p.dataset.eras.split(' ');
+      var shown = years[years.length - 1], wanted = shown;
+      var big = document.createElement('span');
+      big.className = 'year';
+      big.setAttribute('aria-hidden', 'true');
+      big.textContent = shown;
+      fig.appendChild(big);
+
+      var eras = document.createElement('fieldset');
+      eras.className = 'eras';
+      eras.setAttribute('aria-label', 'Year');
+      years.forEach(function (y) {
+        var label = document.createElement('label'), input = document.createElement('input');
+        input.type = 'radio';
+        input.name = 'era-' + p.id;
+        input.value = y;
+        input.checked = y === shown;
+        label.appendChild(input);
+        label.appendChild(document.createTextNode(y));
+        eras.appendChild(label);
+      });
+      fig.after(eras);
+
+      eras.addEventListener('change', function (e) {
+        var y = wanted = e.target.value, next = new Image();
+        next.width = 720;
+        next.height = 1280;
+        next.alt = img.alt.replace(/\d+$/, y);
+        next.onload = function () {
+          if (wanted !== y) return;
+          var old = img;
+          img = next;
+          big.textContent = shown = y;
+          old.after(next);
+          if (calm || !next.animate) return old.remove();
+          next.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: 'ease-out' }).onfinish = function () { old.remove(); };
+        };
+        // keep the year in step with the picture when a file cannot load
+        next.onerror = function () {
+          if (wanted !== y) return;
+          wanted = shown;
+          eras.querySelector('[value="' + shown + '"]').checked = true;
+        };
+        next.src = 'img/' + p.id + '-' + y + '.webp';
+      });
+      // tapping the picture moves on to the next year
+      fig.addEventListener('click', function () {
+        var all = [].slice.call(eras.querySelectorAll('input'));
+        var i = all.findIndex(function (r) { return r.checked; });
+        all[(i + 1) % all.length].click();
+      });
+
+      var li = document.createElement('li'), a = document.createElement('a'), t = new Image();
+      a.href = '#' + p.id;
+      t.loading = 'lazy';
+      t.width = 270;
+      t.height = 480;
+      t.alt = '';
+      t.src = 'img/' + p.id + '-thumb.webp';
+      a.appendChild(t);
+      a.appendChild(document.createTextNode(name));
+      a.addEventListener('click', function (e) {
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        show(p);
+        try { sessionStorage.setItem('place', p.id); } catch (err) {}
+        var h = p.querySelector('h2');
+        h.focus({ preventScroll: true });
+        if (fig.getBoundingClientRect().top < 0) fig.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
+      });
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+
+    function preload(p) {
+      if (navigator.connection && navigator.connection.saveData) return;
+      p.dataset.eras.split(' ').forEach(function (y) { new Image().src = 'img/' + p.id + '-' + y + '.webp'; });
+    }
+    function show(p) {
+      places.forEach(function (x, i) {
+        x.classList.toggle('on', x === p);
+        if (x === p) list.children[i].firstChild.setAttribute('aria-current', 'true');
+        else list.children[i].firstChild.removeAttribute('aria-current');
+      });
+      if (loaded) preload(p);
+    }
+    nav.hidden = false;
+    // a link to one place wins, then the place chosen before leaving for an official site
+    var start = location.hash.slice(1), kept;
+    try { kept = sessionStorage.getItem('place'); } catch (err) {}
+    function byId(id) { return places.find(function (p) { return p.id === id; }); }
+    show(byId(start) || byId(kept) || places[0]);
+    document.querySelector('.places').classList.add('ready');
+    addEventListener('load', function () { loaded = true; preload(document.querySelector('.place.on')); });
+  })(); } catch (err) {
+    // show every place as a plain list
+    document.documentElement.className = '';
+    document.getElementById('all').hidden = true;
+  }
+
+  document.getElementById('want').addEventListener('click', function (e) {
+    if (this.getAttribute('aria-disabled')) return e.stopPropagation();
+    this.setAttribute('aria-disabled', 'true');
+    document.getElementById('want-thanks').textContent = 'Thanks. We only count the click. If we make it, we will announce it on Instagram.';
   });
   document.addEventListener('click', function (e) {
     var el = e.target.closest('[data-place]');
