@@ -21,7 +21,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 <title>Japanese Castles and Temples, Past to Future | Same View, Every Era</title>
-<meta name="description" content="Osaka Castle, Himeji Castle, Senso-ji and 12 more places in Japan, imagined from the past to the year 3000. AI-generated views, with official sites.">
+<meta name="description" content="Osaka Castle, Himeji Castle, Senso-ji and 13 more places in Japan, imagined from the past to the year 3000. AI-generated views, with official sites.">
 <link rel="canonical" href="https://uuhai0625.github.io/sameview/">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
 <meta property="og:type" content="website">
@@ -36,7 +36,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","name":"Japanese Castles and Temples, Past to Future | Same View, Every Era","url":"https://uuhai0625.github.io/sameview/","inLanguage":"en","dateModified":"2026-12-27","publisher":{"@type":"Person","name":"uuhai","url":"https://uuhai0625.github.io/en/"}}
+{"@context":"https://schema.org","@type":"WebPage","name":"Japanese Castles and Temples, Past to Future | Same View, Every Era","url":"https://uuhai0625.github.io/sameview/","inLanguage":"en","dateModified":"2027-01-02","publisher":{"@type":"Person","name":"uuhai","url":"https://uuhai0625.github.io/en/"}}
 </script>
 <style>
   /* light = the overcast sky of the early eras, dark = the 2200 night, accent = torii red */
@@ -64,12 +64,13 @@
   @supports (aspect-ratio: 1) { figure { height: auto; aspect-ratio: 4 / 5; } }
   @media (min-height: 600px) { figure { width: calc(100% + 32px); } } /* full width on tablets; short screens keep the whole picture */
   figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #kumamoto figure img, nav a[href="#kumamoto"] img { object-position: 50% 0; } /* keep the roof in the frame */
   .year, figcaption { position: absolute; bottom: 12px; color: #fff; text-shadow: 0 1px 3px rgb(0 0 0 / .8), 0 0 14px rgb(0 0 0 / .6); pointer-events: none; }
   .year { left: 16px; font-size: 4.5rem; font-weight: 800; line-height: .8; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
   figcaption { right: 12px; padding: 5px 7px; border-radius: 3px; background: rgb(0 0 0 / .65); font-size: .85rem; line-height: 1; text-shadow: none; }
   .jump { display: none; }
   .js .jump { display: block; }
-  .eras { display: flex; border: 0; margin: 0 -16px; padding: 0 8px; border-bottom: 1px solid var(--line); }
+  .eras { display: flex; flex-wrap: wrap; border: 0; margin: 0 -16px; padding: 0 8px; border-bottom: 1px solid var(--line); }
   .eras label { position: relative; flex: 1; min-height: 52px; display: grid; place-items: center; cursor: pointer; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--muted); border-bottom: 4px solid transparent; }
   .eras input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
   .eras label:has(:checked) { color: var(--fg); border-color: var(--accent); }
@@ -120,9 +121,24 @@
        img src and alt end with the last year. Move fetchpriority="high" to the new first image (the others are loading="lazy").
        Update both dates (JSON-LD and footer). The list of places is built from these sections. -->
   <div class="places">
+    <section class="place" id="kumamoto" data-name="Kumamoto Castle" data-eras="1607 1877 2016 2026 2200 3000">
+      <figure>
+        <img src="img/kumamoto-3000.webp" width="720" height="1280" fetchpriority="high" alt="Kumamoto Castle imagined in the year 3000">
+        <figcaption>AI-generated</figcaption>
+      </figure>
+      <h2 tabindex="-1">Kumamoto Castle <span class="ja" lang="ja">熊本城</span></h2>
+      <p class="where">Kumamoto City, Kumamoto</p>
+      <p class="heads-up">The main tower is open, but stone walls and turrets were damaged in the 2016 and 2026 earthquakes, and some areas may be closed.</p>
+      <p>The 2016 view is AI-generated, not a photo of the damage.</p>
+      <div class="links">
+        <a class="main" href="https://castle.kumamoto-guide.jp/en/" data-place="kumamoto" data-kind="official" aria-label="Official site: Kumamoto Castle">Official site</a>
+        <a href="https://www.instagram.com/reel/DhsLUhoBegL/" data-place="kumamoto" data-kind="video" aria-label="Watch the video: Kumamoto Castle (Instagram)">Watch the video</a>
+      </div>
+      <p class="posted">Video posted <time datetime="2027-01-02">Jan 2, 2027</time></p>
+    </section>
     <section class="place" id="zojoji" data-name="Zojo-ji Gate" data-eras="1622 1957 1958 2000 3000">
       <figure>
-        <img src="img/zojoji-3000.webp" width="720" height="1280" fetchpriority="high" alt="Zojo-ji Temple, Sangedatsumon Gate imagined in the year 3000">
+        <img src="img/zojoji-3000.webp" width="720" height="1280" loading="lazy" alt="Zojo-ji Temple, Sangedatsumon Gate imagined in the year 3000">
         <figcaption>AI-generated</figcaption>
       </figure>
       <h2 tabindex="-1">Zojo-ji Temple, Sangedatsumon Gate <span class="ja" lang="ja">増上寺 三解脱門</span></h2>
@@ -337,7 +353,7 @@
 
   <footer>
     <p>Same View, Every Era on <a href="https://www.instagram.com/sameview.everyera/">Instagram</a>. Made by <a href="https://uuhai0625.github.io/en/">uuhai</a>.</p>
-    <p>Updated <time datetime="2026-12-27">December 27, 2026</time>. Opening hours and prices change; check each official site before you go.</p>
+    <p>Updated <time datetime="2027-01-02">January 2, 2027</time>. Opening hours and prices change; check each official site before you go.</p>
   </footer>
   </div>
 </main>
